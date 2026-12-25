@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import Count from './Count.jsx'
 
 class ClassInput extends Component {
   constructor(props) {
@@ -57,6 +58,7 @@ class ClassInput extends Component {
             <li key={todo}>{todo}<button onClick={() => this.handleDelete(todo)}>Delete</button></li>
           ))}
         </ul>
+        <Count count={this.state.todos.length}/>
       </section>
     );
   }
