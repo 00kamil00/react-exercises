@@ -8,11 +8,16 @@ class ClassInput extends Component {
     this.state = {
       todos: ['Just some demo tasks', 'As an example'],
       inputVal: '',
+      editVal: '',
+      editingIndex: null,
     };
 
     this.handleInputChange = this.handleInputChange.bind(this);
     this.handleSubmit = this.handleSubmit.bind(this);
     this.handleDelete = this.handleDelete.bind(this);
+    this.handleEdit = this.handleEdit.bind(this);
+    this.handleEditChange = this.handleEditChange.bind(this);
+    this.handleResubmit = this.handleResubmit.bind(this);
   }
 
   handleInputChange(e) {
@@ -36,6 +41,32 @@ class ClassInput extends Component {
     }))
   }
 
+  handleEdit(indexToEdit) {
+    this.setState((state) => ({
+      editVal: state.todos[indexToEdit],
+      editingIndex: indexToEdit,
+    }))
+  }
+
+  handleEditChange(e) {
+    this.setState((state) => ({
+      ...state,
+      editVal: e.target.value
+    }))
+  }
+
+  handleResubmit() {
+    this.setState((state) => ({
+      todos: state.todos.map((todo, index) => {
+        if (index === state.editingIndex) {
+          return state.editVal
+        } else return todo
+      }),
+      editVal: '',
+      editingIndex: null,
+    }))
+  }
+
   render() {
     return (
       <section>
@@ -54,8 +85,15 @@ class ClassInput extends Component {
         <h4>All the tasks!</h4>
         {/* The list of all the To-Do's, displayed */}
         <ul>
-          {this.state.todos.map((todo) => (
-            <li key={todo}>{todo}<button onClick={() => this.handleDelete(todo)}>Delete</button></li>
+          {this.state.todos.map((todo, index) => (
+            <li key={todo}>
+              {this.state.editingIndex === index ? 
+              <>
+                <input type='text' value={this.state.editVal} onChange={this.handleEditChange}/><button onClick={this.handleResubmit}>Resubmit</button>
+              </> : <>
+                {todo}<button onClick={() => this.handleEdit(index)}>Edit</button><button onClick={() => this.handleDelete(todo)}>Delete</button>
+              </>}
+            </li>
           ))}
         </ul>
         <Count count={this.state.todos.length}/>
